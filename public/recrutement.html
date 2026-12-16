@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recrutement Android · Kart Rivals</title>
+<meta name="description" content="Aide Kart Rivals à tester son application Android et à la publier sur Google Play. Candidate en trois étapes.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/recrutement.css">
+<script defer src="/assets/recrutement.js"></script>
+</head>
+<body>
+<header><a class="brand" href="/"><img src="/favicon.svg" width="48" height="48" alt="">KART <b>RIVALS</b></a><a href="/">Retour au site</a></header>
+<main>
+<section class="intro">
+<div class="tag">RECRUTEMENT · ANDROID</div>
+<h1>Rejoins<br> <em>le paddock.</em></h1>
+<p>On cherche une personne pour lancer Kart Rivals sur Google Play.</p>
+<ul class="mission">
+<li><strong>Tests sur Android</strong>Essaie les nouvelles versions au quotidien et explique-nous comment reproduire les bugs.</li>
+<li><strong>Publication sur Google Play</strong>Prépare la fiche de l’appli avec nous, puis participe à la mise en ligne et au suivi des versions.</li>
+</ul>
+</section>
+<section class="panel" aria-label="Candidature">
+<noscript>Active JavaScript pour remplir le formulaire ou écris-nous à contact@kartrivals.fr.</noscript>
+<form hidden method="post" action="/api/recrutement.php">
+<div class="race"><span id="lap"></span><span class="flag" aria-hidden="true"></span></div>
+<div class="track" aria-hidden="true"><i></i><i></i><i></i></div>
+<fieldset>
+<legend tabindex="-1">Qui prend le volant ?</legend>
+<p>On te répondra par e-mail. Les champs facultatifs sont indiqués.</p>
+<div class="pair"><label>Prénom<input name="first" autocomplete="given-name" maxlength="80" required></label>
+<label>Nom<input name="last" autocomplete="family-name" maxlength="80" required></label></div>
+<label>Adresse e-mail<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label>Pseudo Discord <small>facultatif</small><input name="discord" maxlength="64" autocapitalize="none" spellcheck="false" placeholder="Ton pseudo, si tu en as un"></label>
+</fieldset>
+<fieldset hidden>
+<legend tabindex="-1">Ton équipement</legend>
+<p>As-tu un appareil Android à ta disposition tous les jours ?</p>
+<div class="pair choices"><label><input type="radio" name="android" value="Oui" required>Oui</label><label><input type="radio" name="android" value="Non">Non</label></div>
+<p id="feedback" aria-live="polite"></p>
+</fieldset>
+<fieldset hidden>
+<legend tabindex="-1">À toi de jouer !</legend>
+<label>Pourquoi souhaites-tu nous aider ?<textarea name="motivation" rows="4" maxlength="1500" placeholder="Ce qui te motive, une appli que tu as déjà testée… Quelques phrases suffisent." required></textarea></label>
+<label>As-tu des questions ? <small>facultatif</small><textarea name="questions" rows="2" maxlength="800" placeholder="Sur la mission, le rythme, l’équipe…"></textarea></label>
+<p>Garde pour toi tes mots de passe et tes informations personnelles sensibles.</p>
+</fieldset>
+<input type="text" name="company_fax" hidden tabindex="-1" autocomplete="off">
+<p id="error" role="alert"></p>
+<div class="actions"><button type="button" id="back" hidden>Retour</button><button type="submit" id="next">Continuer</button></div>
+</form>
+<section id="success" hidden tabindex="-1"><span class="flag"></span><h2>Candidature envoyée !</h2><p>Merci pour ton aide. L’équipe te répondra par e-mail.</p><p id="ref"></p><a href="/">Retour au site</a></section>
+<aside id="donnees">
+<p>Maël Vandendriessche (Kart Rivals) utilise tes réponses pour examiner ta candidature et te recontacter.</p>
+<details><summary>Tes données et tes droits</summary>
+<p>Responsable du traitement : Maël Vandendriessche. Notre intérêt légitime est de sélectionner une personne pour la mission Android et de protéger le formulaire contre les abus. Les champs obligatoires sont nécessaires pour examiner ta candidature et te répondre. Sans eux, l’envoi est impossible. Ton pseudo Discord permet de te joindre aussi sur Discord si tu le souhaites.</p>
+<p>Seuls les membres de Kart Rivals chargés de la sélection ont accès aux candidatures, avec IONOS comme prestataire d’hébergement et de messagerie. Les candidatures sont supprimées de la messagerie à la clôture du recrutement, au plus tard 90 jours après réception. Aucun vivier de candidats ni sélection automatisée.</p>
+<p>Un cookie de session nécessaire sécurise l’envoi. Une empreinte de ton adresse IP limite les abus pendant une heure. Les compteurs de plus de 24 heures sont effacés lors de l’envoi suivant.</p>
+<p>Tu peux retirer ta candidature, demander l’accès à tes données, leur rectification, leur effacement ou la limitation du traitement, ou t’y opposer en écrivant à <a href="mailto:contact@kartrivals.fr">contact@kartrivals.fr</a>. Tu peux également adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">CNIL</a>.</p>
+</details></aside>
+</section>
+</main>
+</body></html>
