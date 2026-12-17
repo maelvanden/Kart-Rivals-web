@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Kanban du staff · Kart Rivals</title>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/kanban.css">
+<script defer src="/assets/kanban.js"></script></head>
+<body>
+<header><a class="brand" href="/"><img src="/favicon.svg" alt="" width="44" height="44">KART <b>RIVALS</b></a><span>STAFF</span><button hidden id="exit">Déconnexion</button></header>
+<main>
+<section id="gate">
+<div class="visual" aria-hidden="true"><div><i></i><i></i></div><div><i></i></div><div><i></i><i></i><i></i></div><div><i></i><i></i></div></div>
+<div class="eyebrow">ESPACE PRIVÉ</div><h1>Kanban <b>du staff</b></h1>
+<p>Dans le salon Discord <strong>#suivi-staff</strong>, utilise la commande ci-dessous, puis clique sur « Ouvrir mon Kanban » dans la réponse du bot.</p>
+<button id="copy"><code>/taches web</code><span>Copier</span></button>
+<small>Ton lien est personnel et valable 2 minutes.</small>
+<noscript>Active JavaScript pour ouvrir le tableau.</noscript>
+</section>
+<div id="notice" role="status"></div>
+<section id="board" hidden>
+<div class="top"><div><div class="eyebrow" id="who"></div><h1>Tableau <b>de l’équipe</b></h1></div><button class="main" id="add">＋ Nouvelle tâche</button></div>
+<div class="tools"><input type="search" id="search" aria-label="Rechercher une tâche" placeholder="Rechercher un titre, un numéro…"><select id="owner" aria-label="Responsable"><option value="">Toute l’équipe</option><option value="me">Mes tâches</option><option value="none">Sans responsable</option></select><button id="refresh">Actualiser</button><small id="sync"></small></div>
+<div id="lanes"></div>
+</section>
+</main>
+<dialog><form id="edit">
+<div class="top"><h2 id="heading"></h2><button type="button" id="close" aria-label="Fermer">×</button></div>
+<label>Titre<input name="title" maxlength="100" required></label>
+<label>Description<textarea name="description" rows="5" maxlength="2000" required></textarea></label>
+<div class="pair"><label>Priorité<select name="priority"><option value="basse">Basse</option><option value="normale" selected>Normale</option><option value="haute">Haute</option></select></label>
+<label>Échéance<input name="due" type="date"></label></div>
+<p id="alert" role="alert"></p><button class="main" id="save">Enregistrer</button>
+</form></dialog>
+</body></html>
