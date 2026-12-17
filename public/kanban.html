@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Kanban du staff · Kart Rivals</title>
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/kanban.css">
-<script defer src="/assets/kanban.js"></script></head>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/kanban.css?v=2">
+<script defer src="/assets/kanban.js?v=2"></script></head>
 <body>
 <header><a class="brand" href="/"><img src="/favicon.svg" alt="" width="44" height="44">KART <b>RIVALS</b></a><span>STAFF</span><button hidden id="exit">Déconnexion</button></header>
 <main>
@@ -18,17 +18,28 @@
 </section>
 <div id="notice" role="status"></div>
 <section id="board" hidden>
-<div class="top"><div><div class="eyebrow" id="who"></div><h1>Tableau <b>de l’équipe</b></h1></div><button class="main" id="add">＋ Nouvelle tâche</button></div>
-<div class="tools"><input type="search" id="search" aria-label="Rechercher une tâche" placeholder="Rechercher un titre, un numéro…"><select id="owner" aria-label="Responsable"><option value="">Toute l’équipe</option><option value="me">Mes tâches</option><option value="none">Sans responsable</option></select><button id="refresh">Actualiser</button><small id="sync"></small></div>
+<div class="top"><div><div class="eyebrow" id="who"></div><h1 id="boardTitle"></h1><small id="stats"></small></div><div class="buttons"><button id="settings">Personnaliser</button><button class="main" id="add">＋ Nouvelle carte</button></div></div>
+<div class="tools"><input type="search" id="search" aria-label="Rechercher une tâche" placeholder="Rechercher un titre, un numéro…"><select id="owner" aria-label="Responsable"><option value="">Toute l’équipe</option><option value="me">Mes tâches</option><option value="none">Sans responsable</option></select><select id="filter" aria-label="Étiquette"></select><button id="compact">Vue compacte</button><button id="refresh">Actualiser</button><small id="sync"></small></div>
 <div id="lanes"></div>
 </section>
 </main>
 <dialog><form id="edit">
 <div class="top"><h2 id="heading"></h2><button type="button" id="close" aria-label="Fermer">×</button></div>
-<label>Titre<input name="title" maxlength="100" required></label>
-<label>Description<textarea name="description" rows="5" maxlength="2000" required></textarea></label>
+<label>Liste<select id="lane" name="lane"></select></label><label>Titre<input name="title" maxlength="100" required></label>
+<label>Description<textarea name="description" rows="3" maxlength="2000" required></textarea></label>
 <div class="pair"><label>Priorité<select name="priority"><option value="basse">Basse</option><option value="normale" selected>Normale</option><option value="haute">Haute</option></select></label>
 <label>Échéance<input name="due" type="date"></label></div>
-<p id="alert" role="alert"></p><button class="main" id="save">Enregistrer</button>
+<div class="line"><strong>Couverture</strong><input type="color" id="paint" aria-label="Couleur de la couverture"><button type="button" id="clear">Sans couleur</button></div>
+<div class="line"><strong>Étiquettes</strong><button type="button" id="tag">＋ Étiquette</button></div><div id="tags"></div>
+<div class="line"><strong>Checklist</strong><small id="count"></small><button type="button" id="step">＋ Étape</button></div><div id="steps"></div>
+<p id="alert"  role="alert"></p><button class="main" id="save">Enregistrer</button>
 </form></dialog>
-</body></html>
+<dialog id="prefs"><form id="config">
+<div class="top"><h2>Personnaliser</h2><button type="button" id="cancel" aria-label="Fermer">×</button></div>
+<label>Nom du tableau<input id="name" maxlength="55" required></label>
+<strong>Ambiance du tableau</strong><div id="themes"></div>
+<div class="line"><strong>Listes</strong><button type="button" id="more">＋ Liste</button></div>
+<small>Choisis leur couleur, leur nom et leur ordre. Chaque liste supplémentaire est liée à un statut Discord. Si tu la retires ou changes son statut, ses cartes retrouvent leur liste d’origine.</small>
+<div id="lists"></div><p id="problem" role="alert"></p>
+<button class="main">Enregistrer pour toute l’équipe</button>
+</form></dialog></body></html>

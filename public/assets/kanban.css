@@ -47,3 +47,40 @@ label{display:block;margin:16px 0;font-size:14px;flex:1;min-width:0}label>*{disp
 textarea{resize:vertical}#save{width:100%}button:disabled{opacity:.55}
 @media(max-width:1050px){#lanes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){header,main{width:92%}header{height:66px}.brand{font-size:19px}.brand img{width:34px;height:34px}header span{display:none}.top,.tools{flex-wrap:wrap}.tools input{width:100%}#sync{width:100%}#lanes{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:15px;align-items:flex-start}.lane{flex:0 0 93%;scroll-snap-align:start}.pair{display:block}.tools select{flex:1}.tools input,.tools select,.card select{font-size:16px}#board{padding-top:22px}}
+.paddock{--sky:#394422;--horizon:#172330}
+.lagune{--sky:#075856;--horizon:#183465}
+.sunset{--sky:#773720;--horizon:#431c3c}
+.violet{--sky:#492679;--horizon:#222d68}
+body[class]:not([class=""]){background:radial-gradient(ellipse at 10% -15%,var(--sky),transparent 65%),linear-gradient(140deg,#111418 50%,var(--horizon)) fixed;background-attachment:fixed;min-height:100vh}
+#boardTitle{overflow-wrap:anywhere;font-size:clamp(28px,3vw,44px)}
+#board>.top{flex-wrap:wrap}
+.buttons,.row,.line,.chips,.progress{display:flex;align-items:center;gap:8px}
+.buttons,.chips{flex-wrap:wrap}
+#lanes{display:flex;align-items:start;overflow-x:auto;padding:5px 3px 22px;scrollbar-color:#687285 #171c23}
+.lane{flex:1 0 max(280px,calc((100% - 42px)/4));background:#13181ef2;border-top:3px solid var(--dot)}
+.lane h2{overflow-wrap:anywhere}.lane h2:before{flex:none}
+.lane>button{width:100%;margin-top:5px;background:none;color:#ccd4df;text-align:left}
+#lanes>button{flex:none;background:#171c23b3}
+.card{box-shadow:0 3px 8px #0002}.card.before{box-shadow:0 -4px var(--lime)}
+.card select{max-width:100%}.compact .desc,.compact .meta{display:none}.compact .card{padding:10px}.compact .title{margin:0;font-size:15px}
+.chips{margin-bottom:10px;gap:5px}
+.chips button{border:0;border-left:4px solid var(--tag);background:color-mix(in srgb,var(--tag) 20%,#161920);padding:3px 8px;font-size:12px;border-radius:4px;overflow-wrap:anywhere}
+.progress{margin:10px 0}.progress progress{flex:1;min-width:0;height:7px;accent-color:var(--lime)}
+dialog{max-height:92dvh;background:#191e26;overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+.line{margin:15px 0 8px;flex-wrap:wrap}.line strong{margin-right:auto}
+.row{margin:6px 0}.row input[type=text]{flex:1}.row select{max-width:130px}
+input[type=color],input[type=checkbox]{width:34px;height:34px;flex:none;cursor:pointer;padding:3px;accent-color:var(--lime)}
+input[type=checkbox]{width:20px;margin:6px}
+.row input:checked+input{text-decoration:line-through;color:var(--muted)}
+.row button,.line button{padding:7px 10px}
+#prefs{width:min(650px,95%)}#prefs .main{width:100%}#problem{color:#ff9665}
+#themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#themes label{background:linear-gradient(130deg,var(--sky),var(--horizon));border:2px solid transparent;padding:12px 3px;text-align:center;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700}
+#themes label:has(:checked){border-color:var(--lime)}#themes input{accent-color:var(--lime);margin:0 auto 6px;width:18px}
+@media(max-width:640px){
+.lane{flex:0 0 92%}#lanes{scroll-snap-type:x proximity}#lanes>button{scroll-snap-align:end}
+dialog{padding:16px}#themes{grid-template-columns:1fr 1fr}#themes label{margin:3px 0}
+#lists .row{flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+#lists input[type=text]{flex-basis:70%}#lists select{flex:1}.row{gap:5px}.row input,.row select{font-size:16px;padding:8px}
+}
