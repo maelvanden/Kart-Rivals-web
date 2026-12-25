@@ -35,25 +35,28 @@
       .nav-wrap .nav a,.header-cta{white-space:nowrap}
     }
 
-    .timing-section{padding-block:58px 0}
-    .timing-promo{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(24px,4vw,50px);border:1px solid #deff0040;border-radius:12px;background:radial-gradient(ellipse at 95% 0%,#353e2070,transparent 65%),#1b2029}
-    .timing-copy .eyebrow{color:var(--volt);margin-bottom:14px}
-    .timing-copy h2{font-size:clamp(36px,4.2vw,55px)}
-    .timing-copy h2 span{color:var(--volt)}
-    .timing-copy>p:not(.eyebrow){font-size:13px;line-height:1.9;margin-top:16px;max-width:510px}
-    .timing-copy .timing-note{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:7px;background:#11141880;color:#c0c6cf;font-size:12px!important}
-    .timing-note svg{flex:none;color:var(--volt);margin-top:3px}
-    .timing-flow{display:grid;gap:10px;padding:18px;border:1px solid var(--line);border-radius:9px;background:#11141880;min-width:0}
-    .timing-flow-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:4px}
-    .timing-flow-header .micro{color:#c0c6cf}
-    .timing-provider{font-size:10px;font-weight:700;color:var(--volt);letter-spacing:.5px}
-    .timing-step{display:flex;align-items:center;gap:13px;padding:13px;background:var(--card);border:1px solid var(--line);border-radius:6px;min-width:0}
-    .timing-step-icon{width:37px;height:37px;display:grid;place-items:center;flex:none;border:1px solid #deff0033;border-radius:6px;color:var(--volt);background:#deff0010}
-    .timing-step-icon svg{width:20px;height:20px}
-    .timing-step strong,.timing-step small{display:block}
-    .timing-step strong{font-family:var(--display);font-size:16px;letter-spacing:.2px;font-weight:500;line-height:1.35}
-    .timing-step small{font-size:11px;line-height:1.5;color:var(--muted);margin-top:3px}
-    @media(max-width:800px){.timing-section{padding-block:40px 0}.timing-promo{grid-template-columns:minmax(0,1fr);gap:24px}.timing-flow{padding:12px}.timing-copy .timing-note{font-size:11px!important}}
+    .timing-section{padding-block:74px 0}
+    .timing-promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(35px,8vw,112px);border-bottom:1px solid var(--line);padding-bottom:60px}
+    .timing-copy .timing-status{color:var(--volt);font-size:12px;font-weight:600;letter-spacing:0;margin-bottom:12px}
+    .timing-copy h2{font-size:clamp(36px,4vw,54px);max-width:560px;font-weight:600;line-height:1.12}
+    .timing-copy>p:not(.timing-status){font-size:15px;line-height:1.7;margin-top:20px;max-width:525px;color:#c0c6cf}
+    .timing-copy .timing-compatibility{font-size:13px!important;color:var(--muted)!important;border-top:1px solid var(--line);padding-top:17px;margin-top:24px!important}
+    .timing-copy .timing-compatibility strong{display:block;color:var(--text);font-size:13px;margin-bottom:5px}
+    .timing-history{margin:0;min-width:0;background:#1b1f28;padding:25px clamp(16px,3vw,34px);border-top:2px solid var(--volt)}
+    .timing-history-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+    .timing-history-header h3{font-family:var(--body);font-size:16px;letter-spacing:0;line-height:1.5;font-weight:600}
+    .timing-history-header p{font-size:12px;margin-top:3px}
+    .timing-history-header .timing-best{flex:none;text-align:right}
+    .timing-best span,.timing-best strong{display:block}
+    .timing-best span{color:var(--muted);font-size:11px}
+    .timing-best strong{color:var(--volt);font-family:var(--display);font-size:clamp(26px,3.8vw,47px);font-weight:500;line-height:1.12;font-variant-numeric:tabular-nums}
+    .timing-table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.5;text-align:left;font-variant-numeric:tabular-nums}
+    .timing-table th{color:var(--muted);font-size:11px;font-weight:500;padding:10px 0;border-bottom:1px solid #ffffff20}
+    .timing-table td{padding:13px 0;border-bottom:1px solid var(--line)}
+    .timing-table th:last-child,.timing-table td:last-child{text-align:right}
+    .timing-table tr:first-child td:last-child{color:var(--volt);font-weight:600}
+    .timing-history figcaption{font-size:11px;color:var(--muted);margin-top:14px}
+    @media(max-width:800px){.timing-section{padding-block:48px 0}.timing-promo{grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:38px}.timing-copy>p:not(.timing-status){font-size:14px}.timing-history{padding:20px 16px}.timing-history-header{gap:8px}.timing-table{font-size:12px}}
   </style>
 </head>
 <body>
@@ -102,17 +105,22 @@
   <section class="section wrap timing-section" id="synchronisation" aria-labelledby="timing-title">
     <article class="timing-promo">
       <div class="timing-copy">
-        <p class="eyebrow">BIENTÔT — SYNCHRONISATION DES CHRONOS</p>
-        <h2 id="timing-title">TES CHRONOS.<br><span>SANS LES SAISIR.</span></h2>
-        <p>Relie ton compte de chronométrage du circuit à Kart Rivals et retrouve tes sessions, meilleurs tours et performances dans ton historique. L’import se fera depuis l’application, via la connexion officielle du circuit.</p>
-        <p class="timing-note"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v1"/></svg><span><strong>Circuits compatibles uniquement.</strong> Le déploiement commencera avec des circuits équipés d’Apex Timing. Pour les autres circuits, le Time Attack avec ticket reste disponible.</span></p>
+        <p class="timing-status">Disponible prochainement</p>
+        <h2 id="timing-title">Synchronisation des chronos</h2>
+        <p>Relie ton compte de karting à Kart Rivals pour retrouver tes résultats et tes meilleurs tours dans l’application, sans avoir à les recopier.</p>
+        <p class="timing-compatibility"><strong>Quels circuits sont concernés ?</strong> La synchronisation sera réservée aux circuits compatibles, en commençant par Apex Timing. Si ton karting n’est pas encore compatible, tu pourras toujours enregistrer tes chronos avec le Time Attack.</p>
       </div>
-      <div class="timing-flow" aria-label="Comment fonctionnera la synchronisation">
-        <div class="timing-flow-header"><p class="micro">COMMENT ÇA MARCHE</p><span class="timing-provider">APEX TIMING</span></div>
-        <div class="timing-step"><div class="timing-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></div><div><strong>01 — CHOISIS TON CIRCUIT</strong><small>Parmi les circuits compatibles dans l’application.</small></div></div>
-        <div class="timing-step"><div class="timing-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4m-4 4v2"/></svg></div><div><strong>02 — RELIE TON COMPTE</strong><small>Ton mot de passe reste sur le portail du circuit.</small></div></div>
-        <div class="timing-step"><div class="timing-step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V9m0 4 3 2M9 2h6m-3 0v3m5 1 2-2"/></svg></div><div><strong>03 — RETROUVE TES CHRONOS</strong><small>Tes résultats importés rejoignent ton historique.</small></div></div>
-      </div>
+      <figure class="timing-history">
+        <div class="timing-history-header">
+          <div><h3>Historique des sessions</h3><p>Chronos importés</p></div>
+          <div class="timing-best"><span>Meilleur tour</span><strong>42.386 s</strong></div>
+        </div>
+        <table class="timing-table" aria-label="Exemple de résultats importés">
+          <thead><tr><th scope="col">Date</th><th scope="col">Tours</th><th scope="col">Meilleur tour</th></tr></thead>
+          <tbody><tr><td>18 déc.</td><td>14</td><td>42.386 s</td></tr><tr><td>11 déc.</td><td>12</td><td>42.914 s</td></tr><tr><td>4 déc.</td><td>13</td><td>43.120 s</td></tr></tbody>
+        </table>
+        <figcaption>Illustration avec des données d’exemple.</figcaption>
+      </figure>
     </article>
   </section>
   <section class="section wrap ranks-section" id="rangs"><div class="section-intro rank-intro"><div><p class="eyebrow">03 — LE CLASSEMENT SE MÉRITE</p><h2>DE NOVICE.<br><span class="muted">À INOUBLIABLE.</span></h2></div><p>Tout le monde commence à 1 000 ELO.<br>Ensuite, seule la piste décide.<br>Du classement départemental au podium national.</p></div><div class="rank-display"><div><span class="micro">TON PROCHAIN OBJECTIF</span><h3 id="rank-title" aria-live="polite">LÉGENDE</h3><p id="rank-description">Le sommet de la grille. Un rang à défendre, course après course.</p></div><div class="rank-emblem" id="rank-emblem" aria-hidden="true"><span>VII</span><svg viewBox="0 0 180 180"><path d="m90 10 64 38v75l-64 40-64-40V48Z"/><path d="m90 23 53 31v63l-53 33-53-33V54Z"/><path d="m49 126 41 27 41-27M49 138l41 27 41-27"/></svg></div><span class="rank-watermark" aria-hidden="true">VII</span></div><div class="rank-rail" aria-label="Explorer les sept rangs"><button data-rank="0" style="--rank:#8A93A3" aria-pressed="false"><span>I</span>NOVICE</button><button data-rank="1" style="--rank:#CD7F32" aria-pressed="false"><span>II</span>BRONZE</button><button data-rank="2" style="--rank:#C0C7D1" aria-pressed="false"><span>III</span>ARGENT</button><button data-rank="3" style="--rank:#FFC83D" aria-pressed="false"><span>IV</span>OR</button><button data-rank="4" style="--rank:#4FE3D6" aria-pressed="false"><span>V</span>PLATINE</button><button data-rank="5" style="--rank:#5AA9FF" aria-pressed="false"><span>VI</span>DIAMANT</button><button class="selected" data-rank="6" style="--rank:#FF6B1A" aria-pressed="true"><span>VII</span>LÉGENDE</button></div></section>
