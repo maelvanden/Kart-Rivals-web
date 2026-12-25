@@ -40,7 +40,7 @@
   <header>
     <p class="brand">KART <b>RIVALS</b></p>
     <h1>Politique de confidentialité</h1>
-    <p class="updated">Dernière mise à jour : 7 novembre 2026</p>
+    <p class="updated">Dernière mise à jour : 24 décembre 2026</p>
   </header>
 
   <div class="box">
@@ -87,6 +87,11 @@
         <td>Exécution du service et intérêt légitime (équité du classement)</td>
       </tr>
       <tr>
+        <td>Synchronisation facultative des chronos : fournisseur de chronométrage, identifiants du circuit, du membre et des sessions, dates, catégories de kart, positions, meilleurs temps, nombre et temps des tours lorsqu’ils sont disponibles, statut et dates de liaison et d’import, informations techniques en cas d’erreur.</td>
+        <td>Importer tes résultats dans ton historique, éviter les doublons et, après contrôle, alimenter les records du circuit.</td>
+        <td>Ton consentement pour l’import et la conservation des résultats importés ; intérêt légitime (équité des classements) pour les contrôles anti-triche.</td>
+      </tr>
+      <tr>
         <td>Contenus publiés : publications, commentaires, réactions, photos et vidéos, avis sur les circuits, messages de la Radio Paddock</td>
         <td>La partie communautaire de l’appli</td>
         <td>Exécution du service</td>
@@ -117,12 +122,19 @@
     Kart Rivals ne collecte pas tes contacts et ne lit pas ta galerie sans ton choix.
   </p>
 
+  <h3>Synchronisation des chronos de circuit (Apex Timing)</h3>
+  <p>Sur les circuits compatibles, tu peux choisir de relier ton compte de chronométrage à Kart Rivals. Cette fonctionnalité est facultative : tu peux continuer à utiliser l’appli sans relier de compte externe.</p>
+  <p>Tu te connectes sur la page officielle du fournisseur de chronométrage, actuellement Apex Timing. Ton mot de passe est saisi sur cette page, et Kart Rivals ne le lit ni ne le conserve. Lorsque le portail confirme que tu es sur ton propre profil pour le circuit choisi, l’appli lit tes résultats sur ton téléphone puis enregistre les informations utiles dans ton compte Kart Rivals. Elle n’importe pas les résultats des autres pilotes et ne conserve pas ta session de connexion au portail. Pour actualiser tes résultats, tu dois te reconnecter : il n’y a pas d’import en arrière-plan.</p>
+  <p>Les chronos ainsi récupérés portent la mention « Importé » et ne constituent pas une certification par le fournisseur. Les temps peuvent faire l’objet de contrôles automatiques, de signalements et d’une validation par l’équipe avant de compter dans les records. Ils ne modifient pas ton classement ELO.</p>
+  <p>Pour arrêter l’import, ouvre « Modifier ma licence » → « Synchronisation des chronos » et déconnecte le circuit. Tu peux choisir de conserver tes chronos déjà importés ou de les supprimer. Tu peux aussi contacter l’équipe pour exercer tes droits sur les données de liaison.</p>
+
   <h2>3. Qui peut voir quoi ?</h2>
   <ul>
     <li><strong>Les autres pilotes</strong> voient ta licence (pseudo, photo, niveau, statistiques, circuit favori), tes publications et tes avis. Ils voient une distance arrondie entre vous, jamais ta position.</li>
     <li>Tu peux te rendre <strong>invisible</strong> dans la liste « Pilotes » autour de toi (Modifier ma licence).</li>
     <li><strong>Les messages de la Radio Paddock</strong> ne sont visibles que par les membres de la conversation.</li>
     <li><strong>Les photos de tickets</strong> ne sont visibles que par toi et par les administrateurs de Kart Rivals (vérification d’un chrono).</li>
+    <li><strong>Les sessions importées</strong> restent dans ton historique ; les meilleurs temps acceptés peuvent apparaître dans les records du circuit avec ton profil. L’équipe peut consulter les informations de liaison et les résultats nécessaires au contrôle des chronos, au support et à la modération.</li>
     <li><strong>Les administrateurs</strong> peuvent consulter les éléments utiles à la modération (signalements, contenus signalés, historique des sanctions).</li>
     <li><strong>Les messages envoyés via « Contacter l’équipe »</strong> ne sont visibles que par toi et par les administrateurs de Kart Rivals. Leurs réponses sont signées « Équipe Kart Rivals ».</li>
   </ul>
@@ -152,9 +164,12 @@
     décision d’adéquation).
   </p>
 
+  <p>Si tu relies un compte de chronométrage, le portail du fournisseur (Apex Timing pour les circuits compatibles) gère sa propre authentification et ses données selon ses propres conditions et informations de confidentialité. Kart Rivals reçoit les données de ton profil de chronométrage décrites à la section 2 et les conserve dans sa base hébergée par Supabase.</p>
+
   <h2>6. Combien de temps les données sont-elles gardées ?</h2>
   <ul>
     <li>Tant que ton compte existe. Quand tu le supprimes, tout est effacé : licence, résultats, messages, publications, photos, tickets, position.</li>
+    <li>Les chronos importés restent dans ton compte jusqu’à leur suppression lors de la déconnexion du circuit, ou jusqu’à la suppression du compte. Si tu choisis de les garder à la déconnexion, ils restent conservés dans ton compte. Une trace de la liaison déconnectée (identifiants du fournisseur, du membre et du circuit, dates et statut) reste associée à ton compte jusqu’à sa suppression, sauf demande d’effacement traitée par l’équipe.</li>
     <li>Les copies de sauvegarde techniques de l’hébergeur sont écrasées automatiquement sous quelques jours.</li>
     <li>Le journal de modération garde la trace d’une action (par exemple « résultat annulé »), sans lien avec ton compte une fois celui-ci supprimé.</li>
     <li>Le jeton de notification est supprimé à la déconnexion, et avec ton compte.</li>
@@ -169,6 +184,7 @@
     <li><strong>les supprimer</strong> : Profil → Modifier ma licence → <em>Supprimer mon compte</em> (immédiat et définitif) ;</li>
     <li><strong>retirer ton consentement</strong> à la localisation (réglages de ton téléphone) ;</li>
     <li><strong>retirer ton consentement</strong> aux promos (« Modifier ma licence ») et aux notifications (réglages du téléphone) ;</li>
+    <li><strong>retirer ton consentement</strong> à l’import des chronos (déconnecter le circuit dans « Synchronisation des chronos », sans remettre en cause la licéité des traitements antérieurs) ;</li>
     <li><strong>t’opposer</strong> à un traitement ou en demander la limitation.</li>
   </ul>
   <p>
