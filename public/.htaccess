@@ -11,6 +11,9 @@ RewriteRule ^cgu/?$ cgu.html [L]
 RewriteRule ^recrutement/?$ recrutement.html [L]
 RewriteRule ^kanban/?$ kanban.html [L]
 RewriteRule ^confirmation/?$ confirmation.html [L]
+# Fiches publiques : le contrôleur renvoie les pages HTML, redirections et 404.
+RewriteRule ^circuits(?:/.*)?$ circuits.php [L]
+RewriteRule ^sitemap-circuits\.xml$ circuits.php [L]
 </IfModule>
 
 <IfModule mod_headers.c>

@@ -67,6 +67,26 @@ ouvrent Google Maps. Aucun service de tuiles externe ni géolocalisation du visi
 Le chargement des données est différé à l'approche de l'annuaire. La recherche reste
 utilisable si le fond géographique échoue ; l'interface signale cet état.
 
+### Fiches publiques et référencement
+
+L'annuaire `/circuits` et les fiches individuelles sont rendus côté serveur par
+`public/circuits.php` (PHP >= 7.4). Les URL lisibles incluent l'identifiant web
+stable ; les liens courts et les anciens libellés redirigent vers l'URL canonique.
+Le registre `scripts/circuit-ids.json` garde les identifiants publics des circuits
+à travers les UPDATE de nom ou de ville. L'importeur rattache chaque circuit à
+son identité lors de son premier INSERT, puis refuse les exports qui feraient
+disparaître un identifiant existant. Si une migration historique a été modifiée,
+reporter manuellement l'identifiant public sur la bonne identité d'origine après
+vérification ; ne pas régénérer le registre à partir des noms actuels.
+Les corrections web sourcées de `scripts/circuit-overrides.json` sont appliquées
+uniquement tant que la valeur source est inchangée.
+La liste, la recherche et les fiches fonctionnent sans JavaScript. Le sitemap
+`/sitemap-circuits.xml` est produit depuis le même fichier JSON : les nouvelles
+fiches sont publiées automatiquement avec les données, sans copier de données
+de pilotes ni annoncer des chronos ou une compatibilité non vérifiés.
+Les filtres ne sont pas indexables ; les circuits inconnus renvoient HTTP 404.
+Tests : `python3 tests/circuit-import.test.py` et `python3 tests/circuit-pages.test.py` (PHP CLI requis).
+
 ## Contact des kartings
 
 La section `#kartings` contient un formulaire de partenariat / mise à jour de fiche.

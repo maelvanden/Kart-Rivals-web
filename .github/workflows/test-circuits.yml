@@ -1,0 +1,22 @@
+name: Tests annuaire
+on:
+  pull_request:
+    paths:
+      - "public/**"
+      - "tests/**"
+      - "scripts/**"
+      - ".github/workflows/test-circuits.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  annuaire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: php -v && php -l public/circuits.php
+      - run: node tests/circuits.test.cjs
+      - run: python3 tests/circuit-import.test.py
+      - run: python3 tests/circuit-pages.test.py

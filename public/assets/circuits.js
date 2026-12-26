@@ -52,6 +52,7 @@
     if (track.description) details.append(node('p', track.description));
     if (track.location_approx) details.append(node('p', 'Position approximative : vérifie l’adresse auprès du circuit avant le départ.', 'circuit-detail-approx'));
     const actions = node('div', null, 'circuit-detail-actions');
+    const fullPage = node('a', 'Voir la fiche complète'); fullPage.href = '/circuits/' + encodeURIComponent(track.id); actions.append(fullPage);
     // An address-based route is preferable to an approximate imported coordinate.
     const destination = `${track.name}, ${track.address || ''}, ${track.postal_code} ${track.city}, France`;
     actions.append(link('Itinéraire', 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destination)));
@@ -100,12 +101,12 @@
       const reset = node('button', 'Afficher tous les circuits'); reset.type = 'button'; reset.addEventListener('click', resetFilters); empty.append(reset); list.append(empty); return;
     }
     results.slice(page * pageSize, (page + 1) * pageSize).forEach(track => {
-      const row = node('button', null, 'circuit-row' + (track.is_indoor ? '' : ' outdoor')); row.type = 'button';
+      const row = node('a', null, 'circuit-row' + (track.is_indoor ? '' : ' outdoor')); row.href = '/circuits/' + encodeURIComponent(track.id);
       row.setAttribute('aria-label', `Voir la fiche de ${track.name}, ${track.city}`);
       const bar = node('span'); bar.setAttribute('aria-hidden', 'true');
       const text = node('span'); text.append(node('strong', track.name), node('small', `${track.city} (${track.department}) · ${typeLabel(track)}${track.length_m ? ' · ' + track.length_m + ' m' : ''}`));
       const arrow = node('span'); arrow.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;width:1em;height:1em;vertical-align:-.12em;flex-shrink:0"><path d="M7 17 17 7M7 7h10v10"/></svg>'; arrow.setAttribute('aria-hidden', 'true');
-      row.append(bar, text, arrow); row.addEventListener('click', () => openDetails(track)); list.append(row);
+      row.append(bar, text, arrow); list.append(row);
     });
   }
   function fitMap() {
@@ -127,7 +128,8 @@
       const popup = node('div', null, 'map-popup');
       popup.append(node('strong', track.name), node('p', `${track.city} (${track.department}) · ${typeLabel(track)}`));
       if (track.location_approx) popup.append(node('p', 'Position approximative'));
-      const button = node('button', 'Découvrir le circuit'); button.type = 'button'; button.addEventListener('click', () => openDetails(track)); popup.append(button);
+      const fullPage = node('a', 'Voir la fiche du circuit', 'map-track-link'); fullPage.href = '/circuits/' + encodeURIComponent(track.id); popup.append(fullPage);
+      const button = node('button', 'Aperçu'); button.type = 'button'; button.addEventListener('click', () => openDetails(track)); popup.append(button);
       marker.bindPopup(popup, {maxWidth: 260, minWidth: 190});
       markers.set(track.id, marker); clusters.addLayer(marker);
     });
