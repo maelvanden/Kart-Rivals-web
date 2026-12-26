@@ -12,7 +12,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-tracks = json.loads((ROOT / "public/data/circuits.json").read_text())["tracks"]
+data_path = ROOT / "public/data/circuits.json"
+original_data = data_path.read_text()
+tracks = json.loads(original_data)["tracks"]
 with socket.socket() as sock:
     sock.bind(("127.0.0.1", 0))
     port = sock.getsockname()[1]
@@ -101,7 +103,22 @@ try:
     assert status == 200 and "<script>alert(1)</script>" not in html
     assert "Aucun circuit" in html
     assert get("/circuits?q[]=test")[0] == 200
-    print(f"PASS: {len(tracks)} pages, canonical URLs, sitemap, HTTP redirects and 404, filters and escaping.")
+    # Simulate the output of a new export after the track name and city change.
+    # The published URL must redirect to the updated page, not become a 404.
+    renamed_data = json.loads(original_data)
+    renamed = next(t for t in renamed_data["tracks"] if t["id"] == inwall["id"])
+    renamed["name"] = "Inwall Kart Nouveau Nom"
+    renamed["city"] = "Nouvelle ville"
+    data_path.write_text(json.dumps(renamed_data, ensure_ascii=False))
+    status, headers, _ = get(path)
+    assert status == 301, "old public URL did not redirect"
+    new_path = headers["Location"]
+    assert new_path != path and new_path.endswith(inwall["id"])
+    status, _, renamed_html = get(new_path)
+    assert status == 200 and renamed["name"] in Page(renamed_html).text
+    assert Page(renamed_html).canonical == "https://kartrivals.fr" + new_path
+    print(f"PASS: {len(tracks)} pages, sitemap, HTTP redirects/404, filters, escaping, old URL after rename.")
 finally:
+    data_path.write_text(original_data)
     server.terminate()
     server.wait(timeout=5)

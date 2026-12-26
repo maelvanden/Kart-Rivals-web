@@ -4,6 +4,7 @@ on:
     paths:
       - "public/**"
       - "tests/**"
+      - "scripts/**"
       - ".github/workflows/test-circuits.yml"
   workflow_dispatch:
 permissions:
@@ -17,4 +18,5 @@ jobs:
           persist-credentials: false
       - run: php -v && php -l public/circuits.php
       - run: node tests/circuits.test.cjs
+      - run: python3 tests/circuit-import.test.py
       - run: python3 tests/circuit-pages.test.py
